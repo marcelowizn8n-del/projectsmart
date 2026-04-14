@@ -1,30 +1,30 @@
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: vps-panel-db
+    container_name: projectsmart-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: vps_panel
-      POSTGRES_USER: vps_panel
+      POSTGRES_DB: projectsmart
+      POSTGRES_USER: projectsmart
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword123}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5440:5432"
     volumes:
-      - pgdata:/var/lib/postgresql/data
+      - projectsmart-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U vps_panel"]
+      test: ["CMD-SHELL", "pg_isready -U projectsmart"]
       interval: 5s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
-    container_name: vps-panel-redis
+    container_name: projectsmart-redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6385:6379"
     volumes:
-      - redisdata:/data
+      - projectsmart-redisdata:/data
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
@@ -32,5 +32,5 @@ services:
       retries: 5
 
 volumes:
-  pgdata:
-  redisdata:
+  projectsmart-pgdata:
+  projectsmart-redisdata:
